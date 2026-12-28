@@ -1,27 +1,25 @@
 # TROLLfx BCF2000 — Akai Force motorized mixer
 
-Native controller script for Akai Force firmware 3.11 using the official MPC controller scripting SDK 1.0. No firmware patching or runtime memory scanning.
+**V1.0 — first stable release** · December 28, 2026. Native controller script for the Akai Force running official MPC/Force 3.11 (controller scripting API 1.0). No firmware modification or memory scanning.
 
-**Latest: V0.3** — installed on the Force, static validator and Lua mock tests passed. Hardware reload and acceptance tests pending. See [V0.3 controls and test guide](v0.3/README.md).
+## Quick start
 
-- [V0.3 script](v0.3/trollfxBcf2000.lua) and [INI](v0.3/trollfxBcf2000.ini)
-- [V0.2 script](v0.2/trollfxBcf2000.lua) — known-good hardware baseline
-- [V0.1](v0.1/) — bidirectional motor volume verified
+1. Follow the [V1.0 setup guide](v1.0/README.md).
+2. Program the BCF2000 with the [Python preset installer](v1.0/preset/install_preset.py) and its [BCL preset mapping](v1.0/preset/TROLLfx-Force-V02.txt). On the PC, connect the BCF via USB and run `python -m pip install mido python-rtmidi`, then `python install_preset.py` from the preset directory. It asks which preset slot to overwrite, backs up that slot, checks acknowledgements/readback, and verifies the saved preset. Alternatively use [BC Manager](https://mountainutilities.eu/bcmanager).
+3. Put the [Lua script](v1.0/trollfxBcf2000.lua) and [INI](v1.0/trollfxBcf2000.ini) in the Force's user `Force Documents/Devices/TROLLfx BCF2000/` directory and enable Unverified Controller Scripts. Reconnect the BCF with the saved preset selected.
+
+V1.0 promotes the exact hardware-verified V0.6 script; its on-screen label remains V0.6. Existing V0.6 users do not need to change anything. The included preset installer passed offline tests but needs independent physical testing.
 
 ## Features
-- Eight motor faders: volume, individual sends A–D or context-following native Force Q-Links.
-- Eight encoders: independent pan and send A/B/C/D with appropriate preset ring styles.
-- Exact clip-matrix horizontal follow, even one column at a time; bank left/right gestures.
-- Track mute and selection, two-way feedback, fast flashing alternate send mode.
-- Output-only dancing fader and ring animation, with protected mixer and restored live state.
-- Transient Force on-screen fader/encoder mode feedback. No unsupported OLED manipulation.
 
-## Installation
+- Eight motor faders with bidirectional volume, send A–D and context-sensitive Force Q-Link feedback.
+- Four independent encoder groups for pan and sends, plus mute/select buttons.
+- Exact clip-matrix horizontal tracking, bank gestures and flashing send/bank indicators.
+- Six dancing-fader patterns with speed/pattern encoders and mixer protection.
+- Corrected physical Q-Link ordering: first bank confirmed on Hype Screen mode; second bank inferred and manually selectable. Auto-follow of the native Q-Link bank is not implemented.
 
-Copy the matching Lua and INI files to the Force user Devices folder:
-`/sdcard/Force Documents/Devices/TROLLfx BCF2000/`. Enable **Unverified Controller Scripts** under Preferences > Enhancements, then toggle it off/back on to reload after a file change. Keep the BCF2000 on preset 01, USB MIDI 1, channel 16. The INI lists matching port aliases; MIDI 2/3 remain available for DIN routing.
+## Archive
 
-See [V0.3 guide](v0.3/README.md), [original roadmap](docs/ROADMAP.md), and the [official controller scripting documentation](https://github.com/inmusic-software/mpc-sdk/tree/main/features/code/midi-controller-scripts). 
-The [official API reference](https://github.com/inmusic-software/mpc-sdk/blob/main/features/code/midi-controller-scripts/docs/api-reference.md) describes the MPC 3.11 interface.
-[BCF2000 manual](https://cdn-media.empowertribe.com/f7ed6841b8a24e4593da9e014e30e13c/BCF2000_BCR2000_M_EN.pdf).
-[Original V0.1 repository branch](https://github.com/420troll/TROLLfx-Spatial-Studio/tree/chatgpt/motor-fader-bridge-v01/controller-scripts/BCF2000).
+[V0.6](v0.6/) · [V0.5](v0.5/) · [V0.4](v0.4/) · [V0.3](v0.3/) · [V0.2](v0.2/) · [V0.1](v0.1/) · [Original roadmap](docs/ROADMAP.md).
+
+Official references: [MPC controller scripting SDK](https://github.com/inmusic-software/mpc-sdk/tree/main/features/code/midi-controller-scripts), [API reference](https://github.com/inmusic-software/mpc-sdk/blob/main/features/code/midi-controller-scripts/docs/api-reference.md), [BCF2000 manual](https://cdn-media.empowertribe.com/f7ed6841b8a24e4593da9e014e30e13c/BCF2000_BCR2000_M_EN.pdf), [BC Manager](https://mountainutilities.eu/bcmanager).
