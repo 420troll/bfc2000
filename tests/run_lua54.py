@@ -1,4 +1,5 @@
 """Execute mock test via the system Lua 5.4 shared library."""
+import sys
 import ctypes as c
 import ctypes.util
 lib = ctypes.util.find_library("lua5.4")
@@ -16,7 +17,7 @@ state = lua.luaL_newstate()
 assert state
 try:
     lua.luaL_openlibs(state)
-    result = lua.luaL_loadfilex(state, b"tests/test_controller.lua", None)
+    result = lua.luaL_loadfilex(state, (sys.argv[1] if len(sys.argv)>1 else "tests/test_controller.lua").encode(), None)
     if result == 0:
         result = lua.lua_pcallk(state, 0, 0, 0, 0, None)
     if result:
