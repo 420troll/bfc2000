@@ -1,40 +1,27 @@
 # TROLLfx BCF2000 — Akai Force motorized mixer
 
-Native controller script for **Akai Force firmware 3.11** using the **official MPC controller scripting SDK 1.0**. No firmware patching or runtime memory scanning.
+Native controller script for Akai Force firmware 3.11 using the official MPC controller scripting SDK 1.0. No firmware patching or runtime memory scanning.
 
-## Status
+**Latest: V0.3** — installed on the Force, static validator and Lua mock tests passed. Hardware reload and acceptance tests pending. See [V0.3 controls and test guide](v0.3/README.md).
 
-- **V0.1 hardware verified:** eight USB-connected motorized faders follow Force track volumes; moving physical faders updates mixer volumes. Tested on Force with Behringer BCF2000 preset 01. Original source archived under `v0.1/`.
-- **V0.2 design/development:** banking, pan, sends, mute, select and encoder LED feedback. No V0.2 hardware claim yet.
-- **Research:** context-sensitive Q-Link following, macros and optional transient Force text feedback.
+- [V0.3 script](v0.3/trollfxBcf2000.lua) and [INI](v0.3/trollfxBcf2000.ini)
+- [V0.2 script](v0.2/trollfxBcf2000.lua) — known-good hardware baseline
+- [V0.1](v0.1/) — bidirectional motor volume verified
 
-## Working V0.1 installation
+## Features
+- Eight motor faders: volume, individual sends A–D or context-following native Force Q-Links.
+- Eight encoders: independent pan and send A/B/C/D with appropriate preset ring styles.
+- Exact clip-matrix horizontal follow, even one column at a time; bank left/right gestures.
+- Track mute and selection, two-way feedback, fast flashing alternate send mode.
+- Output-only dancing fader and ring animation, with protected mixer and restored live state.
+- Transient Force on-screen fader/encoder mode feedback. No unsupported OLED manipulation.
 
-Copy `v0.1/trollfxBcf2000.lua` and `v0.1/trollfxBcf2000.ini` to the Force internal storage at `/sdcard/Force Documents/Devices/TROLLfx BCF2000/`. Enable controller scripts in **Preferences > Enhancements**, rescan if needed. **Do not install V0.2 development files over the running V0.1 until tested.**
+## Installation
 
-The BCF2000 currently uses **preset 01**, **MIDI channel 16**, and fader **CC20–27**. The controller's **USB MIDI 1** is the bidirectional control port; **MIDI 2 and 3 remain free for the hardware DIN connections**. Do not change BCF USB modes as part of this project.
+Copy the matching Lua and INI files to the Force user Devices folder:
+`/sdcard/Force Documents/Devices/TROLLfx BCF2000/`. Enable **Unverified Controller Scripts** under Preferences > Enhancements, then toggle it off/back on to reload after a file change. Keep the BCF2000 on preset 01, USB MIDI 1, channel 16. The INI lists matching port aliases; MIDI 2/3 remain available for DIN routing.
 
-The port aliases in the INI are matching alternatives; the Force enumerated the BCF as `BCF2000 MIDI 1`. V0.1 Lua is exactly the last working script; INI only updates that port match.
-
-## Product direction
-
-The Force's built-in controls already handle transport, clip launch and solo. This project should **complement** the Force rather than duplicate them:
-
-| Surface | Function |
-|---|---|
-| BCF motor faders | Track volumes, independent of encoder mode |
-| Eight endless encoders + LED rings | Pan / Send 1–4 / optional Q-Link follow / macros |
-| Buttons row A | Mute with two-way LED feedback |
-| Buttons row B | Select track, not record arm |
-| Bank controls | Previous / next eight tracks, motors follow the new bank |
-| Force Q-Link knobs | Preserve existing native synth/plugin controls |
-| Force display | Optional mode feedback only if the SDK supports non-disruptive messages |
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) for hardware mapping and development stages.
-
-## Sources
-
-- [Official MPC controller scripting documentation](https://github.com/inmusic-software/mpc-sdk/tree/main/features/code/midi-controller-scripts)
-- [Official API reference](https://github.com/inmusic-software/mpc-sdk/blob/main/features/code/midi-controller-scripts/docs/api-reference.md)
-- [BCF2000 manual](https://cdn-media.empowertribe.com/f7ed6841b8a24e4593da9e014e30e13c/BCF2000_BCR2000_M_EN.pdf)
-- [Original V0.1 repository branch](https://github.com/420troll/TROLLfx-Spatial-Studio/tree/chatgpt/motor-fader-bridge-v01/controller-scripts/BCF2000)
+See [V0.3 guide](v0.3/README.md), [original roadmap](docs/ROADMAP.md), and the [official controller scripting documentation](https://github.com/inmusic-software/mpc-sdk/tree/main/features/code/midi-controller-scripts). 
+The [official API reference](https://github.com/inmusic-software/mpc-sdk/blob/main/features/code/midi-controller-scripts/docs/api-reference.md) describes the MPC 3.11 interface.
+[BCF2000 manual](https://cdn-media.empowertribe.com/f7ed6841b8a24e4593da9e014e30e13c/BCF2000_BCR2000_M_EN.pdf).
+[Original V0.1 repository branch](https://github.com/420troll/TROLLfx-Spatial-Studio/tree/chatgpt/motor-fader-bridge-v01/controller-scripts/BCF2000).
