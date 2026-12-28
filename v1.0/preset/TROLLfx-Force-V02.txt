@@ -1,0 +1,278 @@
+$rev F1
+$preset
+.name 'TROLLfx Force V02       '
+.snapshot off
+.request off
+.egroups 4
+.fkeys on
+.lock off
+.init
+$fader 1
+.easypar CC 16 20 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 2
+.easypar CC 16 21 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 3
+.easypar CC 16 22 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 4
+.easypar CC 16 23 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 5
+.easypar CC 16 24 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 6
+.easypar CC 16 25 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 7
+.easypar CC 16 26 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$fader 8
+.easypar CC 16 27 0 127 absolute
+.showvalue on
+.motor on
+.override move
+.keyoverride off
+$encoder 1
+.easypar CC 16 32 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 2
+.easypar CC 16 33 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 3
+.easypar CC 16 34 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 4
+.easypar CC 16 35 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 5
+.easypar CC 16 36 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 6
+.easypar CC 16 37 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 7
+.easypar CC 16 38 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 8
+.easypar CC 16 39 0 127 absolute
+.showvalue on
+.mode pan
+.resolution 96 96 96 96
+$encoder 9
+.easypar CC 16 40 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 10
+.easypar CC 16 41 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 11
+.easypar CC 16 42 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 12
+.easypar CC 16 43 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 13
+.easypar CC 16 44 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 14
+.easypar CC 16 45 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 15
+.easypar CC 16 46 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 16
+.easypar CC 16 47 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 17
+.easypar CC 16 48 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 18
+.easypar CC 16 49 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 19
+.easypar CC 16 50 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 20
+.easypar CC 16 51 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 21
+.easypar CC 16 52 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 22
+.easypar CC 16 53 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 23
+.easypar CC 16 54 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 24
+.easypar CC 16 55 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 25
+.easypar CC 16 56 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 26
+.easypar CC 16 57 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 27
+.easypar CC 16 58 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 28
+.easypar CC 16 59 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 29
+.easypar CC 16 60 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 30
+.easypar CC 16 61 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 31
+.easypar CC 16 62 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$encoder 32
+.easypar CC 16 63 0 127 absolute
+.showvalue on
+.mode bar
+.resolution 96 96 96 96
+$button 33
+.easypar CC 16 64 127 0 toggleoff
+.showvalue off
+$button 34
+.easypar CC 16 65 127 0 toggleoff
+.showvalue off
+$button 35
+.easypar CC 16 66 127 0 toggleoff
+.showvalue off
+$button 36
+.easypar CC 16 67 127 0 toggleoff
+.showvalue off
+$button 37
+.easypar CC 16 68 127 0 toggleoff
+.showvalue off
+$button 38
+.easypar CC 16 69 127 0 toggleoff
+.showvalue off
+$button 39
+.easypar CC 16 70 127 0 toggleoff
+.showvalue off
+$button 40
+.easypar CC 16 71 127 0 toggleoff
+.showvalue off
+$button 41
+.easypar CC 16 72 127 0 toggleoff
+.showvalue off
+$button 42
+.easypar CC 16 73 127 0 toggleoff
+.showvalue off
+$button 43
+.easypar CC 16 74 127 0 toggleoff
+.showvalue off
+$button 44
+.easypar CC 16 75 127 0 toggleoff
+.showvalue off
+$button 45
+.easypar CC 16 76 127 0 toggleoff
+.showvalue off
+$button 46
+.easypar CC 16 77 127 0 toggleoff
+.showvalue off
+$button 47
+.easypar CC 16 78 127 0 toggleoff
+.showvalue off
+$button 48
+.easypar CC 16 79 127 0 toggleoff
+.showvalue off
+$button 49
+.easypar CC 16 80 127 0 toggleoff
+.showvalue off
+$button 50
+.easypar CC 16 81 127 0 toggleoff
+.showvalue off
+$button 51
+.easypar CC 16 82 127 0 toggleoff
+.showvalue off
+$button 52
+.easypar CC 16 83 127 0 toggleoff
+.showvalue off
+$end
